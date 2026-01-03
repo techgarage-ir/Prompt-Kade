@@ -123,6 +123,14 @@ func (c *D1Client) SeedDB() error {
 		('Gemini', 'ri-gemini-line'),
 		('Claude', 'ri-anthropic-line'),
 		('Midjourney', 'ri-image-line');
+
+		INSERT OR IGNORE INTO tags (name) VALUES 
+		('Coding'),
+		('XMass'),
+		('Yalda'),
+		('Nowruz'),
+		('Product Introduction'),
+		('SEO');
 	`
 
 	// Execute the batch SQL on Cloudflare D1
