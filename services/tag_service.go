@@ -28,7 +28,6 @@ func (s *TagService) GetAll() (*[]models.Tag, error) {
 			if err := mapstructure.Decode(row, &item); err != nil {
 				return nil, fmt.Errorf("failed to unmarshal row into struct: %w", err)
 			}
-			fmt.Println(row)
 			items = append(items, item)
 		}
 	}
