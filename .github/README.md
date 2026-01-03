@@ -1,4 +1,4 @@
-![Prompt Kade](https://raw.githubusercontent.com/techgarage-ir/Prompt-Kade/master/logo.png)
+![Prompt Kade](https://raw.githubusercontent.com/techgarage-ir/Prompt-Kade/master/.github/logo.png)
 
 <div style="text-align: center;">
 
@@ -18,7 +18,7 @@ Prompt Kade is a web application for managing and organizing your own personal l
 
 ## Demo
 
-![Screen Shot](https://raw.githubusercontent.com/techgarage-ir/Prompt-Kade/master/logo.png)
+![Screen Shot](https://raw.githubusercontent.com/techgarage-ir/Prompt-Kade/master/.github/screenshot.png)
 
 
 ## Features
