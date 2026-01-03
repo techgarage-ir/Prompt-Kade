@@ -1,0 +1,76 @@
+<div class="modal fade" id="AddModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content rounded-4 shadow">
+			<div class="modal-header border-0">
+				<h5 class="modal-title fs-3 fw-bold text-success">
+					<i class="bi bi-plus-circle-fill me-2"></i>
+					Add New Prompt
+				</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<form id="addPromptForm">
+					<div class="row">
+						<div class="col-md-8 mb-3">
+							<label class="form-label fw-bold">Title</label>
+							<input class="form-control" type="text" name="title" id="addTitle" placeholder="e.g., Logo Design Assistant" />
+						</div>
+						<div class="col-md-4 mb-3">
+							<label class="form-label fw-bold">Type</label>
+							<select class="form-select" name="type_id" id="addType">
+								{{range .Types}}
+								<option value="{{.ID}}">{{.Label}}</option>
+								{{end}}
+							</select>
+						</div>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label fw-bold">Prompt Content</label>
+						<textarea class="form-control" name="content" id="addText" rows="4" placeholder="Paste your prompt here..."></textarea>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label fw-bold">Upload Image (Optional)</label>
+						<div id="addImagePreviewContainer" class="mb-2 d-none" style="width: 120px">
+							<img id="addImagePreview" src="" class="img-fluid rounded border shadow-sm" />
+						</div>
+						<input type="file" class="form-control" name="image" id="addImageUpload" accept="image/*" />
+					</div>
+
+					<div class="row">
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold d-block">AI Models</label>
+							<div id="addModelsContainer" class="d-flex flex-wrap gap-2">
+								{{range .Models}}
+								<div class="form-check">
+									<input class="form-check-input" type="checkbox" name="models[]" id="add-model-{{.ID}}" value="{{.ID}}" />
+									<label class="form-check-label" for="add-model-{{.ID}}">{{.Name}}</label>
+								</div>
+								{{end}}
+							</div>
+						</div>
+						<div class="col-md-6 mb-3">
+							<label class="form-label fw-bold d-block">Categories</label>
+							<div id="addCategoriesContainer" class="d-flex flex-wrap gap-2">
+								{{range .Tags}}
+								<div class="form-check">
+									<input class="form-check-input" type="checkbox" name="tags[]" value="{{.ID}}" id="add-tag-{{.ID}}" />
+									<label class="form-check-label" for="add-tag-{{.ID}}">{{.Name}}</label>
+								</div>
+								{{end}}
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer border-0">
+				<button type="button" class="btn btn-danger btn-animate" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-success btn-animate px-4 d-flex align-items-center gap-2" id="saveNewPromptBtn">
+					<i class="bi bi-cloud-arrow-up"></i>
+					Create Prompt
+				</button>
+			</div>
+		</div>
+	</div>
+</div>

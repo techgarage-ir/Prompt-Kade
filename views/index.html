@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Prompt Kade | Personal AI prompt library" />
+		<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+		<meta name="keywords" content="Prompt Kade,AI prompt,prompt library,prompt storage" />
+		<title>{{.Title}}</title>
+		<!-- Favicon -->
+		<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<!-- Styles -->
+		<link href="https://bootswatch.com/5/zephyr/bootstrap.min.css" rel="stylesheet" />
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com" rel="preconnect" />
+		<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Nastaliq+Urdu:wght@400..700&family=Orbitron:wght@400..900&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+
+	<body class="d-flex flex-column h-100">
+		<nav class="navbar navbar-expand-lg border-bottom" id="header">
+			<div class="container-fluid">
+				<button type="button" id="sidebarCollapse" class="btn btn-outline-secondary me-3">
+					<i class="bi bi-funnel"></i>
+					Filters
+				</button>
+				<a class="navbar-brand" href="#">
+					<img src="favicon-16x16.png" alt="{{.Title}}" />
+					{{.Title}}
+				</a>
+				<div class="ms-sm-auto">
+					<div class="dropdown d-inline-block me-2">
+						<a class="btn btn-outline-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+							<i class="bi bi-circle-half"></i>
+						</a>
+
+						<ul class="dropdown-menu m-0 p-0">
+							<li>
+								<a href="#" class="dropdown-item" data-bs-theme-value="light">
+									<i class="bi bi-sun-fill me-1"></i>
+									Light
+								</a>
+							</li>
+							<li>
+								<a href="#" class="dropdown-item" data-bs-theme-value="dark">
+									<i class="bi bi-moon-fill me-1"></i>
+									Dark
+								</a>
+							</li>
+							<li>
+								<a href="#" class="dropdown-item" data-bs-theme-value="auto">
+									<i class="bi bi-circle-half me-1"></i>
+									Auto
+								</a>
+							</li>
+						</ul>
+					</div>
+					<button class="btn btn-outline-secondary btn-animate-icon me-2">
+						<i class="bi bi-graph-up"></i>
+						Stats
+					</button>
+
+					<button class="btn btn-success btn-animate" data-bs-toggle="modal" data-bs-target="#AddModal">
+						<i class="bi bi-plus-lg"></i>
+						New Prompt
+					</button>
+				</div>
+			</div>
+		</nav>
+
+		<div id="wrapper">
+			<nav id="sidebar" class="border-end">
+				<form class="bg-body p-4" id="filter-form" onsubmit="return false;">
+					<ul class="list-unstyled components mb-0">
+						<li class="position-relative mb-2">
+							<input type="text" class="form-control search-input border shadow-none rounded-3 mb-4" id="search-box" placeholder="Search by title or content" name="q" />
+							<i class="search-icon bi bi-search"></i>
+						</li>
+						<li class="mb-2">
+							<div class="card shadow-none rounded-3 hide-on-collapse mb-4">
+								<div class="card-body">
+									<span class="position-absolute in-card-badge translate-middle badge rounded-pill fw-normal bg-info d-none" id="filter-model-count">0</span>
+									<h5 class="card-title fw-bold">AI Models</h5>
+									<h6 class="card-subtitle mb-2 text-body-secondary">Filter by model</h6>
+									<div class="pt-4 px-2 fw-normal">
+										{{range .Models}}
+										<div class="form-check mb-2">
+											<input class="form-check-input" type="checkbox" name="filter-model" value="{{.ID}}" id="model-{{.ID}}" />
+											<label class="form-check-label" for="model-{{.ID}}">{{.Name}}</label>
+										</div>
+										{{end}}
+									</div>
+								</div>
+							</div>
+						</li>
+						<li class="mb-2">
+							<div class="card shadow-none rounded-3 hide-on-collapse mb-4">
+								<div class="card-body">
+									<span class="position-absolute in-card-badge translate-middle badge rounded-pill fw-normal bg-success d-none" id="filter-category-count">0</span>
+									<h5 class="card-title fw-bold">Categories</h5>
+									<h6 class="card-subtitle mb-2 text-body-secondary">Filter by category</h6>
+									<div class="pt-4 px-2 fw-normal">
+										{{range .Tags}}
+										<div class="form-check mb-2">
+											<input class="form-check-input form-check-input-success" type="checkbox" name="filter-category" value="{{.ID}}" id="tag-{{.ID}}" />
+											<label class="form-check-label" for="tag-{{.ID}}">{{.Name}}</label>
+										</div>
+										{{end}}
+									</div>
+								</div>
+							</div>
+						</li>
+						<li class="mb-2">
+							<div class="card shadow-none rounded-3 hide-on-collapse mb-4">
+								<div class="card-body">
+									<h5 class="card-title fw-bold">Type</h5>
+									<h6 class="card-subtitle mb-2 text-body-secondary">Filter by type</h6>
+									<div class="pt-4 fw-normal">
+										<select class="form-select" name="filter-type" aria-label="Select type">
+											<option selected>Select type</option>
+											{{range .Types}}
+											<option value="{{.Slug}}">{{.Label}}</option>
+											{{end}}
+										</select>
+									</div>
+								</div>
+							</div>
+						</li>
+						<li>
+							<button type="reset" class="btn btn-outline-danger reset-filters hide-on-collapse w-100 p-3">Clear Filters</button>
+						</li>
+					</ul>
+				</form>
+			</nav>
+
+			<div id="content">
+				<nav class="navbar navbar-expand-lg">
+					<div class="container-fluid ms-3">
+						<span class="text-muted" id="prompts-count">Showing {{.VisiblePrompts}} of {{.TotalPrompts}} prompts</span>
+						<div class="d-inline-flex align-items-center ms-2 d-none" id="active-filters">
+							<small class="text-nowrap text-muted">Active filters:</small>
+
+							<div id="tagContainer" class="tag-input-container d-inline-flex flex-wrap align-items-center gap-1"></div>
+						</div>
+						<div class="ms-sm-auto">
+							<button class="btn btn-outline-secondary me-2">
+								<i class="bi bi-download"></i>
+								Export
+							</button>
+
+							<button class="btn btn-outline-secondary">
+								<i class="bi bi-upload"></i>
+								Import
+							</button>
+						</div>
+					</div>
+				</nav>
+				<main class="p-4">
+					<div class="row gap-4" id="prompt-container">
+						{{range .Prompts}}
+						<div class="col-xs-12 col-md-4 card prompt-card cursor-pointer rounded-4" data-prompt-id="{{.ID}}">
+							<div class="card-body d-flex flex-column">
+								<div class="d-flex flex-column flex-grow-1" data-bs-toggle="modal" data-bs-target="#DetailsModal">
+									<h5 class="card-title fs-4">{{.Title}}</h5>
+									<h6 class="card-subtitle mb-2 text-body-secondary">
+										<span class="badge {{.Type.BadgeColor}} rounded-pill text-uppercase fw-normal" data-type-id="{{.Type.ID}}">{{.Type.Label}}</span>
+									</h6>
+
+									{{if .ImageURL}}
+									<img src="{{.ImageURL}}" alt="{{.Title}}" class="img-fluid rounded-3 mb-3" />
+									{{end}}
+
+									<p class="card-text flex-grow-1 mt-3 text-justify text-muted">{{.Content}}</p>
+
+									<div class="mt-2">
+										<span>AI Model:</span>
+										<ul class="d-inline-flex list-unstyled gap-1 ms-2">
+											{{range .Models}}
+											<li>
+												<small class="badge fw-normal text-success-emphasis bg-success-subtle border border-success-subtle" data-model-id="{{.ID}}">
+													<i class="{{.IconClass}}" style="font-size: 10pt"></i>
+													{{.Name}}
+												</small>
+											</li>
+											{{end}}
+										</ul>
+									</div>
+
+									<div class="mt-2">
+										<span>Tags:</span>
+										<ul class="d-inline-flex list-unstyled gap-1 ms-2">
+											{{range .Tags}}
+											<li>
+												<small class="badge fw-normal text-warning-emphasis bg-warning-subtle border border-warning-subtle" data-tag-id="{{.ID}}">{{.Name}}</small>
+											</li>
+											{{end}}
+										</ul>
+									</div>
+								</div>
+								<hr />
+								<div class="d-flex justify-content-between align-items-center">
+									<small class="text-muted" style="font-size: 8pt">{{.CreatedAt.Format "Jan 02, 2006"}}</small>
+									<div class="d-flex justify-content-around gap-2">
+										<button class="btn btn-outline-secondary btn-copy p-2" onclick="copyToClipboard('{{.Content}}')">
+											<i class="bi bi-copy m-0"></i>
+										</button>
+										<button class="btn btn-outline-secondary btn-hover-warning p-2" data-bs-toggle="modal" data-bs-target="#EditModal">
+											<i class="bi bi-pencil-square m-0"></i>
+										</button>
+										<button class="btn btn-outline-secondary btn-hover-danger p-2" data-bs-toggle="modal" data-bs-target="#removeModal">
+											<i class="bi bi-trash m-0"></i>
+										</button>
+									</div>
+								</div>
+							</div>
+						</div>
+						{{end}}
+					</div>
+					<div id="no-results" class="text-center p-5 d-none">
+						<i class="bi bi-search fs-1 text-muted"></i>
+						<p class="mt-3">No prompts found matching your current filters or search terms.</p>
+						<button class="btn btn-link reset-filters">Clear all filters</button>
+					</div>
+				</main>
+			</div>
+		</div>
+
+		<!-- Detail Modal -->
+		{{template "partials/details-modal" .}}
+		<!-- Edit Modal -->
+		{{template "partials/edit-modal" .}}
+		<!-- Remove Modal -->
+		{{template "partials/remove-modal" .}}
+		<!-- Create Modal -->
+		{{template "partials/add-modal" .}}
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+		<script src="js/script.js"></script>
+	</body>
+</html>

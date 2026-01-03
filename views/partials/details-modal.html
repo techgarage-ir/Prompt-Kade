@@ -1,0 +1,39 @@
+<div class="modal fade" id="DetailsModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content rounded-4">
+			<div class="modal-header border-0 pb-0">
+				<h5 class="modal-title fs-3" id="modalTitle"></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div id="modalType" class="mb-3"></div>
+
+				<div class="d-flex flex-column justify-content-between align-items-center mb-2">
+					<div id="modalImageContainer" class="mb-3 d-none">
+						<img id="modalImagePreview" src="" class="img-fluid rounded-4 border w-100" alt="Prompt Preview" />
+					</div>
+					<h6 class="text-muted fw-bold mb-0">Prompt:</h6>
+					<button type="button" class="btn btn-sm btn-outline-success border-0" id="modalCopyBtn">
+						<i class="bi bi-copy"></i>
+						Copy Prompt
+					</button>
+				</div>
+
+				<div class="p-3 rounded-3 mb-4">
+					<p id="modalBodyText" class="font-monospace mb-0 text-muted text-justify"></p>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6 mb-3">
+						<small class="text-muted d-block mb-2">AI Models</small>
+						<div id="modalModels"></div>
+					</div>
+					<div class="col-md-6 mb-3">
+						<small class="text-muted d-block mb-2">Tags</small>
+						<div id="modalTags"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

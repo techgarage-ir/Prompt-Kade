@@ -1,0 +1,225 @@
+:root {
+    height: 100vh;
+}
+
+body {
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+.text-justify {
+    text-align: justify !important;
+}
+
+#wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: stretch;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+#sidebar {
+    min-width: 325px;
+    max-width: 325px;
+    min-height: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    flex-shrink: 0;
+    transition: all 0.3s;
+}
+
+#sidebar.active {
+    display: none;
+}
+
+#content {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    flex-grow: 1
+}
+
+@media (max-width: 768px) {
+    #header .container-fluid {
+        justify-content: start !important;
+    }
+
+    #header .container-fluid .ms-md-auto {}
+
+    #sidebar {
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    #sidebar.active {
+        display: none;
+    }
+}
+
+.btn {
+    --bs-btn-font-weight: 400 !important;
+    --bs-btn-line-height: 1.25 !important;
+    --bs-btn-border-radius: .5rem !important;
+    transition: transform 0.3s ease-in-out, color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.btn i.bi {
+    margin-right: .5rem;
+    font-weight: normal !important;
+}
+
+.btn-hover-success:hover {
+    background-color: var(--bs-success-border-subtle) !important;
+    border-color: var(--bs-success) !important;
+}
+
+.btn-hover-warning:hover {
+    background-color: var(--bs-warning-border-subtle) !important;
+    border-color: var(--bs-warning) !important;
+}
+
+.btn-hover-danger:hover {
+    background-color: var(--bs-danger-border-subtle) !important;
+    border-color: var(--bs-danger) !important;
+}
+
+/* Add a transition to the icon for smooth animation */
+.btn i,
+.btn svg,
+.btn .icon {
+    transition: transform 0.3s ease-in-out;
+    display: inline-block;
+}
+
+/* On button hover, move the icon up by 2px */
+.btn-animate-icon:hover i,
+.btn-animate-icon:hover svg,
+.btn-animate-icon:hover .icon {
+    transform: translateX(2px);
+}
+
+/* On button hover, move the button up by 2px */
+.btn-animate:hover {
+    transform: translateY(-2px);
+}
+
+.in-card-badge {
+    top: 20px;
+    right: 0;
+    font-weight: normal;
+}
+
+.form-check-input-success:checked {
+    background-color: var(--bs-success) !important;
+    border-color: var(--bs-success) !important;
+}
+
+.form-check-input-warning:checked {
+    background-color: var(--bs-warning) !important;
+    border-color: var(--bs-warning) !important;
+}
+
+.form-check-input-danger:checked {
+    background-color: var(--bs-danger) !important;
+    border-color: var(--bs-danger) !important;
+}
+
+/* Styling the container to look like a Bootstrap Input */
+.tag-input-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    border: none;
+    cursor: text;
+    border: none;
+    box-shadow: none;
+}
+
+.tag-input-container:focus-within {
+    border-color: #86b7fe;
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Transparent input to hide it inside the container */
+.tag-input-container input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    padding: 0;
+    min-width: 100px;
+}
+
+/* Small badge adjustments */
+.tag-input-container .badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: .5rem .75rem;
+}
+
+.tag-input-container .btn-close-white {
+    font-size: 0.6rem;
+}
+
+.prompt-card {
+    cursor: pointer;
+}
+
+.prompt-card:hover {
+    box-shadow: rgba(0, 0, 0, .15) 0 8px 25px;
+}
+
+.prompt-card img {
+    max-height: 200px;
+    width: 100%;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    max-width: 100%;
+}
+
+.prompt-card .card-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    /* start of the line-clamping logic */
+    overflow: hidden;
+}
+
+.search-container {
+    position: relative;
+}
+
+.search-input {
+    height: 50px;
+    border-radius: 30px;
+    padding-left: 35px;
+    border: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+[data-bs-theme='dark'] .btn-outline-secondary:hover {
+    color: #212529 !important;
+}
+
+[data-bs-theme='dark'] .btn-outline-secondary,
+[data-bs-theme='dark'] .btn-hover-success:hover,
+[data-bs-theme='dark'] .btn-hover-warning:hover,
+[data-bs-theme='dark'] .btn-hover-danger:hover {
+    color: #e6e6e6 !important;
+}
